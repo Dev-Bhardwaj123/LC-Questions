@@ -11,18 +11,17 @@
  */
 class Solution {
 public:
-    int ans=-1;
-    void traverse(TreeNode* root,int &count,int k)
-    {
-        if (root==NULL) return ;
-        traverse(root->left,count,k);
-        count++;
-        if(count==k)    ans= root->val;
-        traverse(root->right,count ,k);
+    void inorder(TreeNode* root,vector<int>& v){
+        if(root!=nullptr){
+        inorder(root->left,v);
+        v.push_back(root->val);
+        inorder(root->right,v);
+        }
     }
     int kthSmallest(TreeNode* root, int k) {
-        int count=0;
-        traverse(root,count,k);
-        return ans;
+        vector<int> v;
+        inorder(root,v);
+        int z=v[k-1];
+        return z;
     }
 };
